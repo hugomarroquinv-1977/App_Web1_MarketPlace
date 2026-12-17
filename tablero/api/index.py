@@ -1,15 +1,11 @@
-"""Punto de entrada para Vercel serverless.
-
-Importa create_app desde tablero.app y expone la variable `app`
-para que Vercel la use como handler serverless.
-"""
+import os
 import sys
-from pathlib import Path
 
-# Asegurar que la carpeta tablero esté en la ruta de Python
-TABLERO_DIR = Path(__file__).resolve().parent.parent
-if str(TABLERO_DIR) not in sys.path:
-    sys.path.insert(0, str(TABLERO_DIR))
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+_TABLERO_DIR = os.path.dirname(_THIS_DIR)
+
+if _TABLERO_DIR not in sys.path:
+    sys.path.insert(0, _TABLERO_DIR)
 
 from app import create_app
 
